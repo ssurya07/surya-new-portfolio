@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surya S — Junior Software Developer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap');
+</style>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#0a0a0f;
+    --bg2:#111118;
+    --bg3:#1a1a24;
+    --accent:#00ff88;
+    --accent2:#7c3aed;
+    --text:#f0f0f0;
+    --muted:#888;
+    --border:rgba(255,255,255,0.08);
+    --card:#131320;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Syne','Segoe UI',Arial,sans-serif;overflow-x:hidden;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(12px);background:rgba(10,10,15,0.85);border-bottom:1px solid var(--border);}
+  .logo{font-family:'Space Mono','Courier New',monospace;font-size:1rem;color:var(--accent);letter-spacing:2px;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:1px;transition:color 0.3s;}
+  .nav-links a:hover{color:var(--accent);}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(124,58,237,0.15) 0%,transparent 70%);pointer-events:none;}
+  .hero::after{content:'';position:absolute;bottom:-100px;left:20%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,255,136,0.07) 0%,transparent 70%);pointer-events:none;}
+  .hero-inner{max-width:900px;}
+  .hero-tag{font-family:'Space Mono','Courier New',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:3px;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;}
+  .hero-tag::before{content:'';display:inline-block;width:32px;height:1px;background:var(--accent);}
+  h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1.5rem;}
+  h1 span{color:var(--accent);}
+  .hero-desc{font-size:1.1rem;color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:2.5rem;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{padding:0.85rem 2rem;background:var(--accent);color:#000;font-family:'Syne','Segoe UI',Arial,sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:1px;border:none;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,255,136,0.3);}
+  .btn-ghost{padding:0.85rem 2rem;background:transparent;color:var(--text);font-family:'Syne','Segoe UI',Arial,sans-serif;font-weight:600;font-size:0.9rem;letter-spacing:1px;border:1px solid var(--border);cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block;}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);}
+  .stat-num{font-size:2rem;font-weight:800;color:var(--accent);font-family:'Space Mono','Courier New',monospace;}
+  .stat-label{font-size:0.8rem;color:var(--muted);letter-spacing:1px;margin-top:0.25rem;}
+
+  section{padding:6rem 3rem;}
+  .sec-tag{font-family:'Space Mono','Courier New',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:3px;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;}
+  .sec-tag::before{content:'';display:inline-block;width:24px;height:1px;background:var(--accent);}
+  h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:3rem;letter-spacing:-1px;}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .about-text p{color:var(--muted);line-height:1.9;margin-bottom:1.5rem;}
+  .about-text p strong{color:var(--text);}
+  .info-list{list-style:none;margin-top:2rem;}
+  .info-list li{display:flex;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;}
+  .info-list .key{color:var(--muted);min-width:100px;font-family:'Space Mono','Courier New',monospace;font-size:0.8rem;}
+  .info-list .val{color:var(--text);}
+  .about-right{background:var(--card);border:1px solid var(--border);padding:2rem;}
+  .edu-item{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+  .edu-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .edu-deg{font-weight:700;color:var(--text);margin-bottom:0.25rem;}
+  .edu-school{color:var(--muted);font-size:0.85rem;margin-bottom:0.25rem;}
+  .edu-score{color:var(--accent);font-family:'Space Mono','Courier New',monospace;font-size:0.8rem;}
+  .cert-tag{display:inline-block;padding:0.4rem 1rem;background:rgba(124,58,237,0.15);color:#a78bfa;font-size:0.8rem;font-family:'Space Mono','Courier New',monospace;margin-top:1rem;border:1px solid rgba(124,58,237,0.3);}
+
+  .skills-bg{background:var(--bg2);}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+  .skill-cat{background:var(--card);border:1px solid var(--border);padding:1.75rem;}
+  .skill-cat-title{font-size:0.75rem;letter-spacing:2px;color:var(--accent);font-family:'Space Mono','Courier New',monospace;margin-bottom:1.25rem;}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .skill-tag{padding:0.35rem 0.75rem;font-size:0.8rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);transition:all 0.3s;cursor:default;}
+  .skill-tag:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,255,136,0.05);}
+
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;}
+  .proj-card{background:var(--card);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;}
+  .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+  .proj-card:hover{border-color:rgba(0,255,136,0.2);transform:translateY(-4px);}
+  .proj-card:hover::before{transform:scaleX(1);}
+  .proj-num{font-family:'Space Mono','Courier New',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:1rem;}
+  .proj-title{font-size:1.2rem;font-weight:700;margin-bottom:0.75rem;color:var(--text);}
+  .proj-desc{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;}
+  .proj-tech{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;}
+  .tech-pill{font-size:0.75rem;padding:0.25rem 0.65rem;background:rgba(124,58,237,0.15);color:#a78bfa;border:1px solid rgba(124,58,237,0.25);font-family:'Space Mono','Courier New',monospace;}
+  .proj-link{font-size:0.8rem;color:var(--accent);text-decoration:none;font-family:'Space Mono','Courier New',monospace;letter-spacing:1px;}
+  .proj-link:hover{text-decoration:underline;}
+
+  .exp-bg{background:var(--bg2);}
+  .timeline{position:relative;padding-left:2rem;}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border);}
+  .timeline-item{position:relative;padding-bottom:3rem;}
+  .timeline-dot{position:absolute;left:-2.35rem;top:0.3rem;width:10px;height:10px;background:var(--accent);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);}
+  .timeline-meta{font-family:'Space Mono','Courier New',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;letter-spacing:1px;}
+  .timeline-title{font-size:1.25rem;font-weight:700;margin-bottom:0.5rem;}
+  .timeline-sub{color:var(--accent);font-size:0.85rem;margin-bottom:1rem;}
+  .timeline-desc{color:var(--muted);line-height:1.8;font-size:0.9rem;}
+
+  .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .contact-left p{color:var(--muted);line-height:1.8;margin-bottom:2rem;}
+  .contact-items{display:flex;flex-direction:column;gap:1rem;}
+  .contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:var(--card);border:1px solid var(--border);transition:all 0.3s;text-decoration:none;}
+  .contact-item:hover{border-color:var(--accent);}
+  .c-icon{width:40px;height:40px;background:rgba(0,255,136,0.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+  .c-label{font-size:0.75rem;color:var(--muted);font-family:'Space Mono','Courier New',monospace;letter-spacing:1px;}
+  .c-val{color:var(--text);font-size:0.9rem;margin-top:0.1rem;}
+  .contact-right{background:var(--card);border:1px solid var(--border);padding:2rem;}
+  .form-group{margin-bottom:1.25rem;}
+  .form-group label{display:block;font-size:0.75rem;letter-spacing:1px;color:var(--muted);font-family:'Space Mono','Courier New',monospace;margin-bottom:0.5rem;}
+  .form-group input,.form-group textarea{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text);padding:0.75rem 1rem;font-family:'Syne','Segoe UI',Arial,sans-serif;font-size:0.9rem;resize:none;transition:border-color 0.3s;outline:none;}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--accent);}
+  .form-group textarea{height:120px;}
+  .send-btn{width:100%;padding:0.85rem 2rem;background:var(--accent);color:#000;font-family:'Syne','Segoe UI',Arial,sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:1px;border:none;cursor:pointer;transition:all 0.3s;}
+  .send-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,255,136,0.3);}
+
+  footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+  .footer-copy{font-family:'Space Mono','Courier New',monospace;font-size:0.75rem;color:var(--muted);}
+  .footer-back{font-family:'Space Mono','Courier New',monospace;font-size:0.75rem;color:var(--accent);text-decoration:none;cursor:pointer;background:none;border:none;}
+  .footer-back:hover{text-decoration:underline;}
+
+  .cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:left 0.05s,top 0.05s;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+  .fade-up{opacity:0;}
+  .fade-up.visible{animation:fadeUp 0.7s ease forwards;}
+
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem;}
+    .nav-links{gap:1rem;}
+    section{padding:4rem 1.5rem;}
+    .hero{padding:6rem 1.5rem 3rem;}
+    .about-grid,.contact-inner{grid-template-columns:1fr;}
+    .hero-stats{gap:1.5rem;}
+    h1{font-size:2.8rem;}
+    footer{flex-direction:column;gap:1rem;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor" style="left: 460px; top: 339px;"></div>
+
+<nav>
+  <div class="logo">SURYA.DEV</div>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html#about">About</a></li>
+    <li><a href="file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html#skills">Skills</a></li>
+    <li><a href="file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html#projects">Projects</a></li>
+    <li><a href="file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html#experience">Experience</a></li>
+    <li><a href="file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">Junior Software Developer</div>
+    <h1>Surya <span>S</span><br>Junior Software Developer</h1>
+    <p class="hero-desc">Junior Software Developer &amp; Full-Stack Web Developer passionate about building clean, efficient systems with solid OOP architecture and modern web technologies.</p>
+    <div class="hero-btns">
+      <a href="file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html#projects" class="btn-primary">View Projects</a>
+      <a href="file:///C:/Users/SURYA/Downloads/surya_portfolio_3.html#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">PROJECTS BUILT</div>
+      </div>
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">TECH STACKS</div>
+      </div>
+      <div>
+        <div class="stat-num">71%</div>
+        <div class="stat-label">B.COM (CA) SCORE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-tag">01 — ABOUT</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Who I Am</h2>
+      <p>Enthusiastic and detail-oriented Computer Applications graduate with a <strong>strong foundation in Java development</strong>, object-oriented concepts, and modern web frameworks.</p>
+      <p>Certified Full-Stack Developer with hands-on experience building structured console-based systems and responsive web applications. Demonstrated capability in designing <strong>clean OOP architectures</strong>, debugging complex business logic, and utilizing Java collections for efficient memory management.</p>
+      <p>Eager to contribute strong problem-solving skills and a high-performance attitude as a <strong>Junior Software Developer</strong>.</p>
+      <ul class="info-list">
+        <li><span class="key">Location</span><span class="val">Virudhunagar, Tamil Nadu</span></li>
+        <li><span class="key">Email</span><span class="val">ssuryaselvam001@gmail.com</span></li>
+        <li><span class="key">Phone</span><span class="val">+91 6384160255</span></li>
+        <li><span class="key">GitHub</span><span class="val">github.com/ssurya07</span></li>
+        <li><span class="key">Languages</span><span class="val">Tamil (Native) · English (Professional)</span></li>
+      </ul>
+    </div>
+    <div class="about-right fade-up">
+      <div class="sec-tag" style="margin-bottom:1.5rem;">Education</div>
+      <div class="edu-item">
+        <div class="edu-deg">B.Com — Computer Applications</div>
+        <div class="edu-school">Sourashtra College, Madurai · 2021–2023</div>
+        <div class="edu-score">Score: 71%</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-deg">Higher Secondary Certificate (HSC)</div>
+        <div class="edu-school">Maruthu Pandiyar Govt. Hr. Sec. School · 2020–2021</div>
+        <div class="edu-score">Score: 80%</div>
+      </div>
+      <div style="margin-top:2rem;">
+        <div class="sec-tag" style="margin-bottom:1rem;">Certification</div>
+        <div class="edu-deg" style="font-size:0.95rem;">Python Full Stack Developer</div>
+        <div class="edu-school">Edex IT Solutions</div>
+        <div class="cert-tag">CERTIFIED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="sec-tag">02 — SKILLS</div>
+  <h2>Technical Stack</h2>
+  <div class="skills-grid">
+    <div class="skill-cat fade-up">
+      <div class="skill-cat-title">LANGUAGES</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java (Core)</span>
+        <span class="skill-tag">OOPs</span>
+        <span class="skill-tag">Collections</span>
+        <span class="skill-tag">Exception Handling</span>
+        <span class="skill-tag">File I/O</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript ES6+</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-up">
+      <div class="skill-cat-title">WEB TECHNOLOGIES</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">Bootstrap</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">Node.js</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-up">
+      <div class="skill-cat-title">DATABASE</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL (MySQL)</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-up">
+      <div class="skill-cat-title">TOOLS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">IntelliJ IDEA</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-up">
+      <div class="skill-cat-title">CORE STRENGTHS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Logic Building</span>
+        <span class="skill-tag">Data Validation</span>
+        <span class="skill-tag">Code Debugging</span>
+        <span class="skill-tag">Responsive UI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-tag">03 — PROJECTS</div>
+  <h2>Featured Work</h2>
+  <div class="projects-grid">
+    <div class="proj-card fade-up">
+      <div class="proj-num">001</div>
+      <div class="proj-title">BankSystem</div>
+      <div class="proj-desc">Robust CLI application with secure login validation, dynamic account registration, balance tracking, deposit &amp; withdrawal. Configured real-time console transaction logs with overdraft protection.</div>
+      <div class="proj-tech">
+        <span class="tech-pill">Java</span>
+        <span class="tech-pill">OOP</span>
+        <span class="tech-pill">Collections</span>
+      </div>
+      <a class="proj-link" href="https://github.com/ssurya07" target="_blank">GitHub →</a>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-num">002</div>
+      <div class="proj-title">Theater Ticket Booking System</div>
+      <div class="proj-desc">Live ticket-booking system with multi-screen layout selection, real-time seat tracking, dynamic pricing, and smart double-booking prevention. Formatted tabular terminal receipts.</div>
+      <div class="proj-tech">
+        <span class="tech-pill">Java</span>
+        <span class="tech-pill">Collections</span>
+        <span class="tech-pill">Arrays &amp; Maps</span>
+      </div>
+      <a class="proj-link" href="https://github.com/ssurya07" target="_blank">GitHub →</a>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-num">003</div>
+      <div class="proj-title">Inventory System</div>
+      <div class="proj-desc">Modular stock-tracking system with full CRUD operations. Automatic low-stock warning thresholds and solid exception handling for a crash-free experience.</div>
+      <div class="proj-tech">
+        <span class="tech-pill">Java</span>
+        <span class="tech-pill">CRUD</span>
+        <span class="tech-pill">Exception Handling</span>
+      </div>
+      <a class="proj-link" href="https://github.com/ssurya07" target="_blank">GitHub →</a>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-num">004 ⭐</div>
+      <div class="proj-title">Smart Parking Allocator</div>
+      <div class="proj-desc">Automated console simulator for dynamic parking slot assignment (2-wheeler, SUV). Instant digital invoice generation with precise hour-based billing using Java Collections queue rules.</div>
+      <div class="proj-tech">
+        <span class="tech-pill">Java</span>
+        <span class="tech-pill">Queue</span>
+        <span class="tech-pill">Dynamic Billing</span>
+      </div>
+      <a class="proj-link" href="https://github.com/ssurya07" target="_blank">GitHub →</a>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-num">005</div>
+      <div class="proj-title">CRUD App (Fetch API)</div>
+      <div class="proj-desc">Dynamic frontend using JavaScript Fetch API for smooth asynchronous CRUD operations with a clean, responsive user interface.</div>
+      <div class="proj-tech">
+        <span class="tech-pill">JavaScript</span>
+        <span class="tech-pill">Fetch API</span>
+        <span class="tech-pill">HTML/CSS</span>
+      </div>
+      <a class="proj-link" href="https://ssurya07.github.io/" target="_blank">Live →</a>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-num">006</div>
+      <div class="proj-title">E-Commerce Web App</div>
+      <div class="proj-desc">Responsive storefront with HTML, CSS, JavaScript, and Bootstrap. Features rich search-by-category functionality and a clean product listing UI.</div>
+      <div class="proj-tech">
+        <span class="tech-pill">HTML/CSS</span>
+        <span class="tech-pill">Bootstrap</span>
+        <span class="tech-pill">JavaScript</span>
+      </div>
+      <a class="proj-link" href="https://ssurya07.github.io/" target="_blank">Live →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-bg">
+  <div class="sec-tag">04 — EXPERIENCE &amp; EDUCATION</div>
+  <h2>My Journey</h2>
+  <div class="timeline">
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2025 — PRESENT</div>
+      <div class="timeline-title">Junior Software Developer</div>
+      <div class="timeline-sub">Actively building &amp; growing · 2025–Present</div>
+      <div class="timeline-desc">Building full-stack Java applications with console-based system design, OOP architecture, and web front-ends. Continuously learning Spring Boot and advanced Java concepts.</div>
+    </div>
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2023 — CERTIFICATION</div>
+      <div class="timeline-title">Python Full Stack Developer</div>
+      <div class="timeline-sub">Edex IT Solutions</div>
+      <div class="timeline-desc">Comprehensive training in logic building, database design, and full web stack application development covering Python, web technologies, and deployment.</div>
+    </div>
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2021 — 2023</div>
+      <div class="timeline-title">B.Com with Computer Applications</div>
+      <div class="timeline-sub">Sourashtra College, Madurai · Score: 71%</div>
+      <div class="timeline-desc">Core foundation in Computer Applications, programming logic, database management, and software development principles.</div>
+    </div>
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">2020 — 2021</div>
+      <div class="timeline-title">Higher Secondary Certificate (HSC)</div>
+      <div class="timeline-sub">Maruthu Pandiyar Govt. Hr. Sec. School · Score: 80%</div>
+      <div class="timeline-desc">Strong academic foundation laying the groundwork for a career in technology.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="sec-tag">05 — CONTACT</div>
+      <h2>Let's Connect</h2>
+      <p>Open to Junior Software Developer roles and full-stack opportunities. Feel free to reach out!</p>
+      <div class="contact-items">
+        <a class="contact-item" href="mailto:ssuryaselvam001@gmail.com">
+          <div class="c-icon">✉</div>
+          <div>
+            <div class="c-label">EMAIL</div>
+            <div class="c-val">ssuryaselvam001@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-item" href="tel:+916384160255">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">PHONE</div>
+            <div class="c-val">+91 6384160255</div>
+          </div>
+        </a>
+        <a class="contact-item" href="https://github.com/ssurya07" target="_blank">
+          <div class="c-icon">⌥</div>
+          <div>
+            <div class="c-label">GITHUB</div>
+            <div class="c-val">github.com/ssurya07</div>
+          </div>
+        </a>
+        <a class="contact-item" href="https://ssurya07.github.io/surya-portfolio" target="_blank">
+          <div class="c-icon">🌐</div>
+          <div>
+            <div class="c-label">PORTFOLIO</div>
+            <div class="c-val">ssurya07.github.io/surya-portfolio</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right fade-up">
+      <div class="sec-tag" style="margin-bottom:1.5rem;">Send a Message</div>
+      <div class="form-group">
+        <label>NAME</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>EMAIL</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>MESSAGE</label>
+        <textarea placeholder="Let&#39;s work together..."></textarea>
+      </div>
+      <button class="send-btn">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 Surya S — Junior Software Developer</div>
+  <button class="footer-back" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;})">Back to top ↑</button>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+
+</body></html>
